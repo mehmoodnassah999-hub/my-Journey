@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Pakistan-Watch Now</title>
+    <link rel="icon" type="image/x-icon" href="Icon.ico">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold 700;
+        }
+
+        body {
+            background-color: black;
+            color: white;
+        }
+
+        .main {
+            background-image: url("./Assets/bg.jpg");
+            background-size: cover;
+            position: relative;
+            background-position: center center;
+            height: 99vh;
+            background-repeat: no-repeat;
+            background-size: 100vw;
+            position: relative;
+        }
+
+        nav .logo {
+            opacity: 0.8;
+        }
+
+        nav {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+            max-width: 75vw;
+            height: 90px;
+            background-color: transparent;
+            margin: auto;
+            position: relative;
+            /* padding: 20px 50px; */
+        }
+
+        .buttons button {
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 16px;
+            font-weight: 600;
+
+        }
+
+        .layer {
+            background-color: rgba(0, 0, 0, 0.8);
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+        }
+
+        .hero {
+
+            height: calc(100% - 90px);
+            position: relative;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 0 20px;
+
+
+        }
+
+        .hero div:nth-child(1) {
+            font-size: 3.3rem;
+            width: 50vw;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .hero div:nth-child(2) {
+            font-size: 1.2rem;
+            font-weight: 600;
+            width: 60vw;
+            text-align: center;
+        }
+
+        .hero div:nth-child(3) {
+            font-size: 15px;
+            font-weight: 450;
+            text-align: center;
+        }
+
+        .form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form input {
+            padding: 12px 25px;
+            border-radius: 3px;
+            border: 1px solid white;
+            width: 300px;
+            font-size: 19px;
+            font-weight: 500;
+            color: white;
+            background-color: #faf8f800;
+        }
+
+        .form button {
+            background-color: red;
+            color: white;
+            border: none;
+            width: 210px;
+            font-size: 1.41rem;
+            border-radius: 3px;
+            padding: 10px 25px;
+            font-weight: 580;
+        }
+
+        .hero {
+            position: relative;
+            background: black 0.3;
+            height: 500px;
+            overflow: hidden;
+            /* Clips the oversized curve */
+        }
+
+        .round {
+            position: absolute;
+            bottom: -50px;
+            /* Adjust to control curve height */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150%;
+            /* Wider than screen to create a shallow arc */
+            height: 100px;
+            background: radial-gradient(50% 100% at 50% 100%,
+                    rgba(9, 115, 229, 0.5) 0%,
+                    /* Netflix Red */
+                    rgb(0, 0, 0) 100%);
+            border-top: 3px solid #e50914;
+            /* The sharp red line */
+            border-radius: 50% 50% 0 0;
+            /* Creates the curve shape */
+        }
+
+        .card {
+            width: 160px;
+            height: 225px;
+            background-color: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .trending h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .trending {
+            padding: 40px 20px;
+            
+        }
+
+        ul.trending-list {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            list-style: none;
+            padding: 0 29px;
+            margin: 0 auto;
+        }
+        .MORE {
+            padding: 40px 20px;
+            margin: 0 auto;
+            width: 80%;
+        }
+        .MORE ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+            
+        }
+        .MORE ul li{
+            display: flex;
+            flex-direction: column;
+           width: 25vw;
+           height: 50vh;
+            padding:14px;
+            background-color: #222;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+        .MORE >h2{
+            margin-bottom: 20px;
+        }
+        .MORE ul li h2 {
+            /* font-size: 1.5rem; */
+            margin-bottom: 10px;
+        }
+        .MORE ul li img {
+            margin-bottom: 1px;
+            
+            margin-top: auto;
+            align-self: flex-end;
+        }
+        .FAQ {
+            padding: 40px 20px;
+            margin: 0 auto;
+            width: 80vw;
+        }
+        .FAQ h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .FAQ ul {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            width: 100%;
+            /* height: 60vh; */
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        .FAQ ul li {
+            background-color: #292828a8;
+            padding: 0 20px;
+            font-size: 1.2rem;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+        }
+        .point{
+            margin:0px auto;
+            width: 60vw;
+        }
+        .form2 {
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .form2 input{
+            width: 40%;
+            border-radius: 3px;
+            border: 0.1px transparent white;
+        }
+        .links{
+            margin: 0 auto;
+            width: 80vw;
+            padding: 20px 0;
+            font-size: 10px;
+        }
+        .grid{
+        Display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        text-decoration: none;
+        }
+        .grid ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 25px 0;
+        }
+        .links  a{
+            color:rgba(255, 255, 255, 0.646);
+        
+        }
+         .Language{
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 10vw;
+            filter: brightness(0) invert(1);
+            border: 1px solid white;
+            border-radius: 5px;
+         }
+         .language span:nth-child(2) img{
+           justify-self:flex-start;
+           background-color: white;
+         }
+         ul.extra{
+            list-style: none;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 80vw;
+           margin: 0 auto;
+            font-size: 12px;
+         }
+        ul.extra li{
+            margin: 20px 0;
+            color:rgba(255, 255, 255, 0.646);
+            font-size: 13px;
+        }
+        ul.extra li:nth-child(2){
+            color:rgba(255, 255, 255, 0.795);
+        }
+        footer{
+            
+            padding: 20px 0;
+        }
+    </style>
+    
+</head>
+
+<body>
+    <div class="main">
+        <div class="layer"></div>
+        <nav>
+            <div class="logo">
+                <img src="logo.svg" alt="Netflix Logo" width="150px">
+            </div>
+            <div class="buttons">
+                <button>Sign In</button>
+            </div>
+        </nav>
+        <div class="hero">
+            <div>Unlimited movies, TV shows, and more</div>
+            <div>Starts at Rs 250. Cancel anytime.</div>
+            <div>Ready to watch? Enter your email to create or restart your membership.</div>
+            <div class="form">
+                <input type="email" placeholder="Email address">
+                <button>Get Started &nbsp; &gt;</button>
+            </div>
+
+
+            <div class="round"></div>
+        </div>
+        </div>
+        <section class="trending">
+            <h2>Trending Now</h2>
+            <ul class="trending-list">
+                <li class="card card1"><img src="./Assets/card1.webp" alt="" width="100px"></li>
+                <li class="card card2"><img src="./Assets/card2.webp" alt="" width="100px"></li>
+                <li class="card card3"><img src="./Assets/card3.webp" alt="" width="100px"></li>
+                <li class="card card4"><img src="./Assets/card4.webp" alt="" width="100px"></li>
+                <li class="card card5"><img src="./Assets/card5.webp" alt="" width="100px"></li>
+            </ul>
+        </section>
+    <section class="MORE">
+        <h2>More Reasons to Join</h2>
+        <ul>
+            <li>
+                <h2>Enjoy on your TV</h2>
+               <span> 
+                Watch on Smart TVs, Playstation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</span>
+
+                <img src="./SVG's/card1.svg" alt="" >
+            </li>
+            <li>
+                 <h2>Download your shows to watch offline</h2>
+                <span>
+                Save your favorites easily and always have something to watch
+            </span>
+            <img src="./SVG's/card2.svg" alt="" >
+            </li>
+            <li>
+                <h2>Watch everywhere</h2>
+                <span>
+                Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.
+                </span>
+                <img src="./SVG's/card3.svg" alt="" >
+                </li>
+            <li>
+                <h2>Create profiles for kids</h2>
+                <span>
+                Send kids on adventures with their favorite characters in a space made just for them — free with your
+                membership.
+            </span>
+            <img src="card4.svg" alt=""> 
+        </li>
+        </ul>
+    </section>
+    <section class="FAQ">
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+            <li>
+                <span>What is Netflix?</span>
+                <span>+</span>
+            </li>
+            <li>
+                <span>How much does Netflix cost?</span>
+                <span>+</span>
+            </li>
+            <li>
+                <span>Where can I watch?</span>
+                <span>+</span>
+            </li>
+            <li>
+                <span>How do I cancel?</span>
+                <span>+</span>
+            </li>
+            <li>
+                <span>What can I watch on Netflix?</span>
+                <span>+</span>
+            </li>
+        </ul>
+    </section>
+    <div class="point">Ready to watch? Enter your email to create or restart your membership.
+Questions? Contact us.</div>
+
+    <div class="form form2">
+        <input type="email" placeholder="Email address">
+        <button>Get Started &nbsp; &gt;</button>
+    </div>
+    <footer>
+        <div class="links">
+        <h2><a href="">Questions? Contact us.</a><h2>
+       <div class="grid">
+
+<ul>
+    <li><a href="">FAQ</a></li>
+    <li><a href="">Help Center</a></li>
+    <li><a href="">Account</a></li>
+    <li><a href="">Media Center</a></li>
+    <li><a href="">Investor Relations</a></li>
+</ul>
+<ul>
+    <li><a href="">Jobs</a></li>
+    <li><a href="">Ways to Watch</a></li>
+    <li><a href="">Terms of Use</a></li>
+    <li><a href="">Cookie Preferences</a></li>
+    <li><a href="">Only on Netflix</a></li>
+</ul>
+<ul>
+    <li><a href="">Corporate Information</a></li>
+    <li><a href="">Speed Test</a></li>
+    <li><a href="">Legal Notices</a></li>
+    <li><a href="">Privacy</a></li>
+    <li><a href="">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<ul class="extra">
+    <li>
+<div class="Language">
+    
+        <span>English</span>
+        <span><img src="./Assets/symbol.svg" alt=""></span>
+
+
+</div>
+</li>
+<li>
+<div>
+Netflix Pakistan
+</div>
+</li>
+<li>
+<div>
+This page is protected by Google reCAPTCHA to ensure you're not a bot.
+</div>
+</li>
+</ul>
+</footer>
+</body>
+
+</html>
